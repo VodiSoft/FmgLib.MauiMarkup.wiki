@@ -1,3 +1,5 @@
+# Getting Started
+
 ### Creating a new FmgLib.MauiMarkup project from CLI
 
 FmgLib provides a project template to start a new project with FmgLib.MauiMarkup.
@@ -23,6 +25,7 @@ Install the [FmgLib.MauiMarkup](https://www.nuget.org/packages/FmgLib.MauiMarkup
 dotnet add package FmgLib.MauiMarkup
 ```
 
+# XAML to FmgLib.MauiMarkup(C#)
 
 If we were to write XAML code for the Image class, it would look like this:
 ```xaml
@@ -75,6 +78,7 @@ this
 );
 ```
 
+# How to assign object references
 
 There are two main ways to assign objects in `FmgLib.MauiMarkup`: 
 
@@ -95,6 +99,7 @@ new Button()
 .Assign(out btnOk);
 ```
 
+# Attached properties
 
 Attached properties are properties that are defined on a type but are intended to be used with instances of other types. In `FmgLib.MauiMarkup`, attached properties are matched with attached property fluent methods, allowing you to set their values in a more readable and fluent manner.
 
@@ -108,7 +113,7 @@ This would set the `AbsoluteLayout.LayoutBounds` attached property to the specif
 
 ## Attached properties list
 
-| Maui bağlı özelliği | FmgLib.MauiMarkup metodu |
+ | Maui bağlı özelliği | FmgLib.MauiMarkup metodu |
  |-|-|
  |`Shell.ItemTemplate`|`ShellItemTemplate()`|
  |`FlyoutBase.ContextFlyout`|`ContextFlyout()`|
@@ -121,7 +126,7 @@ This would set the `AbsoluteLayout.LayoutBounds` attached property to the specif
  |`AbsoluteLayout.LayoutFlags`|`AbsoluteLayoutFlags()`|
  |`AbsoluteLayout.LayoutBounds`|`AbsoluteLayoutBounds()`|
  |`BindableLayout.EmptyView`|`BindableLayoutEmptyView()`|
-|`BindableLayout.EmptyViewTemplate`|`BindableLayoutEmptyViewTemplate()`| 
+ |`BindableLayout.EmptyViewTemplate`|`BindableLayoutEmptyViewTemplate()`| 
  |`BindableLayout.ItemsSource`|`BindableLayoutItemsSource()`|
  |`BindableLayout.ItemTemplate`|`BindableLayoutItemTemplate()`|
  |`BindableLayout.TemplateSelector`|`BindableItemTemplateSelector()`|
@@ -146,6 +151,7 @@ This would set the `AbsoluteLayout.LayoutBounds` attached property to the specif
  |`AutomationProperties.LabeledBy`|`AutomationLabeledBy()`|
  |`ToolTipProperties.Text`|`ToolTipPropertiesText()`|
 
+# Behaviors
 
 In `FmgLib.MauiMarkup`, you can add functionality to user interface controls using behaviors. Behaviors allow you to add functionality to controls without having to subclass them.
 
@@ -155,6 +161,8 @@ You can add a behavior to a control by using the `Behaviors` method and passing 
 new Entry().Text("Click Item")
   .Behaviors(new YourCustomBehaviors());
 ```
+
+# Binding Converters
 
 This code is an example of how to use binding converters in `FmgLib.MauiMarkup`. 
 
@@ -188,6 +196,8 @@ public class CustomPage : ContentPage
     }
 }
 ```
+
+# Event handlers
 
 In Maui, you can add functionality to user interface controls by handling events. For each `EventHandler` in a `FmgLib.MauiMarkup` class, a fluent helper method is generated to make it easier to attach an event handler to the control.
 
@@ -242,6 +252,7 @@ new Button()
 
 This makes it easy to attach event handlers to controls in a concise and readable way.
 
+# Gesture Recognizers
 
 The following gesture recognizers are available:
 
@@ -368,6 +379,7 @@ public class PointerGesturePage : ContentPage
 }
 ```
 
+# Gradients
 
 `FmgLib.MauiMarkup` provides a way to create visual effects using gradient brushes in curly braces. There are two defined types of gradient brushes: 
 
@@ -395,6 +407,7 @@ new Border()
 )
 ```
 
+# Grid Definition
 
 The `Grid` element allows you to create complex, multi-row and multi-column layout using Row and Column definitions. You can define the number and size of the rows and columns using the `RowDefinitions` and `ColumnDefinitions` methods, respectively.
 
@@ -445,6 +458,7 @@ new Grid()
 )
 ```
 
+# ITextAlignment interface extension methods
 
 In `FmgLib.MauiMarkup`, all classes that implement the `ITextAlignment` interface get the following extension methods:
 
@@ -475,6 +489,7 @@ new Label().TextCenter()
 
 This example centers the text both horizontally and vertically within the label's containing element.
 
+# Layout options
 
 In `FmgLib.MauiMarkup`, you can layout every view in their container using the following extension methods:
 
@@ -517,6 +532,7 @@ new StackLayout()
 
 This example centers a Label inside a `StackLayout` container. You can use the same method with other container views, and with any view that you want to lay out within its containing element.
 
+# Menus in FmgLib.MauiMarkup
 
 ### Context menu
 
@@ -597,6 +613,7 @@ public class MenuPage : ContentPage
 }
 ```
 
+# Properties and Fluent Methods
 
 `FmgLib.MauiMarkup` provides a convenient way to set properties for UI elements by matching properties with fluent helper methods. This makes it easier and more readable to define the interface of your application.
 
@@ -620,6 +637,7 @@ new Label()
     .TextColor(e => e.OnLight(Colors.Black).OnDark(Colors.Teal))
 ```
 
+# Property Bindings
 
 `FmgLib.MauiMarkup` provides a simple way to bind properties of an element to a source, so that when the source changes, the property changes as well. You can bind a property by using the fluent method e.g. `Text()`, `TextColor()` etc. and then using lambda call the method `Path()` to specify the property you want to bind to.
 
@@ -650,6 +668,7 @@ In this example, the text property of the label is bound to the `Value` property
 
 You can also bind a property to an object that is not part of the visual tree. This is useful when you have a separate data source, such as a model or a view model, that you want to bind to a visual element.
 
+# Shell Application
 
 Here's an example of a simple shell-based application:
 
@@ -721,6 +740,7 @@ public class ShellItemTemplate : ContentView
 }
 ```
 
+# Application Styling
 
 `FmgLib.MauiMarkup` provides a way to define the styles of elements using the `Style<T>` class. Here's an example of how to define the style of a button:
 
@@ -817,6 +837,7 @@ new ResourceDictionary
 };
 ```
 
+# User defined extension methods
 
 In `FmgLib:mauiMarkup`, you can create your own extension methods by defining a static method within a static class.
 
@@ -890,6 +911,7 @@ new Style<Label>(e => e
 
 or use in an animation context.
 
+# Triggers
 
 Triggers allow you to set properties in response to certain conditions or events.
 
@@ -996,6 +1018,7 @@ public class NumericValidationTriggerAction : TriggerAction<Entry>
 }
 ```
 
+# Extensions for 3rd Party Controls
 
 FmgLib.MauiMarkup library can also generate extension methods for controls from third-party libraries. To achieve this, you should utilize the `MauiMarkupAttribute` provided by FmgLib.MauiMarkup.
 
@@ -1268,6 +1291,7 @@ new Button()
 .FormViewIsSubmitButton(true)
 ```
 
+# General Example Code
 
 ```csharp
 
